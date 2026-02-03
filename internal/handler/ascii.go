@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"01.tomorrow-school.ai/git/bsagidan/ascii-art.git/internal/service"
+	"01.tomorrow-school.ai/git/bsagidan/ascii-art-web-stylize.git/internal/service"
 )
 
 func AsciiHandler(w http.ResponseWriter, r *http.Request) {

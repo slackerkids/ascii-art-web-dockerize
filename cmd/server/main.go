@@ -8,8 +8,8 @@ import (
 	"syscall"
 	"time"
 
-	"01.tomorrow-school.ai/git/bsagidan/ascii-art.git/internal/handler"
-	"01.tomorrow-school.ai/git/bsagidan/ascii-art.git/internal/service"
+	"01.tomorrow-school.ai/git/bsagidan/ascii-art-web-stylize.git/internal/handler"
+	"01.tomorrow-school.ai/git/bsagidan/ascii-art-web-stylize.git/internal/service"
 )
 
 func main() {

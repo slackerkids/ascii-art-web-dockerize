@@ -1,0 +1,17 @@
+body {
+  margin: 0px;
+  background-color: #000;
+  opacity: 1;
+  background-image: radial-gradient(#fff 1px, #000 1px);
+  background-size: 120px 120px;
+}
+
+.logo {
+  color: #fff;
+}
+
+.result {
+  background-color: #000;
+  border: 1px solid #fff;
+  color: #fff;
+}
