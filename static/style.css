@@ -1,17 +1,54 @@
 body {
   margin: 0px;
   background-color: #000;
-  opacity: 1;
-  background-image: radial-gradient(#fff 1px, #000 1px);
-  background-size: 120px 120px;
+  background-image: radial-gradient(#ffffffb0 1px, #000 1px);
+  background-size: 5rem 5rem;
+}
+
+.container {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 22.625rem;
+}
+
+/* Header */
+.logo-container {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
 .logo {
-  color: #fff;
+  height: auto;
+  max-width: 22.625rem;
 }
 
-.result {
-  background-color: #000;
-  border: 1px solid #fff;
-  color: #fff;
+.line-horizontal {
+  width: 100vw;
+  border-bottom: 1px solid #fff;
+}
+
+/* Form */
+
+/* Result */
+
+/* Responsive */
+@media (min-width: 992px) {
+  .container {
+    max-width: 72.5rem;
+  }
+
+  /* Header */
+  .logo {
+    max-width: 43.75rem;
+  }
+
+  .line-horizontal {
+    width: 100%;
+  }
+
+  /* Form */
+
+  /* Result */
 }

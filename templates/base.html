@@ -9,45 +9,41 @@
 </head>
 
 <body>
-        <div class="logo">
-                <pre>
+        <div class="container">
+                <!-- Header -->
+                <div>
+                        <header>
+                                <div class="logo-container">
+                                        <img class="logo" src="/static/logo.svg" alt="Logo">
+                                </div>
+                        </header>
+                </div>
+                <div class="line-horizontal"></div>
+                
 
-        **                                                         **                                       ***** *    **   ***                *        
-     *****                                *       *             *****                         *          ******  *  *****    ***             **         
-    *  ***                               ***     ***           *  ***                        **         **   *  *     *****   ***            **         
-       ***                                *       *               ***                        **        *    *  **     * **      **           **         
-      *  **          ****                                        *  **       ***  ****     ********        *  ***     *         **           **         
-      *  **         * **** *    ****    ***     ***              *  **        **** **** * ********        **   **     *         **    ***    ** ****    
-     *    **       **  ****    * ***  *  ***     ***            *    **        **   ****     **           **   **     *         **   * ***   *** ***  * 
-     *    **      ****        *   ****    **      **            *    **        **            **           **   **     *         **  *   ***  **   ****  
-    *      **       ***      **           **      **           *      **       **            **           **   **     *         ** **    *** **    **   
-    *********         ***    **           **      **           *********       **            **           **   **     *         ** ********  **    **   
-   *        **          ***  **           **      **          *        **      **            **            **  **     *         ** *******   **    **   
-   *        **     ****  **  **           **      **          *        **      **            **             ** *      *         *  **        **    **   
-  *****      **   * **** *   ***     *    **      **         *****      **     ***           **              ***      ***      *   ****    * **    **   
- *   ****    ** *    ****     *******     *** *   *** *     *   ****    ** *    ***           **              ******** ********     *******   *****     
-*     **      **               *****       ***     ***     *     **      **                                     ****     ****        *****     ***      
-*                                                          *                                                                                            
- **                                                         **                                                                                          
-                                                                                                                                                        
-                                                                                                                                                        
-                                                                                                                                                        
-        </pre>
+
+                <!-- Form -->
+                <div>
+                        <form action="/ascii-art" method="post">
+                                <textarea name="text"></textarea>
+                                <input type="submit" value="Process">
+                                <br>
+                                <input type="radio" name="fontname" value="shadow" id="shadow">
+                                <label for="shadow">Shadow</label>
+                                <input type="radio" name="fontname" value="standard" id="standard" checked>
+                                <label for="standard">Standard</label>
+                                <input type="radio" name="fontname" value="thinkertoy" id="thinkertoy">
+                                <label for="thinkertoy">Thinkertoy</label>
+                        </form>
+                </div>
+
+                <!-- Result -->
+                <div>
+                        {{if .}}
+                        <pre>{{.Data}}</pre>
+                        {{end}}
+                </div>
         </div>
-        <form action="/ascii-art" method="post">
-                <textarea name="text"></textarea>
-                <input type="submit" value="Process">
-                <br>
-                <input type="radio" name="fontname" value="shadow" id="shadow">
-                <label for="shadow">Shadow</label>
-                <input type="radio" name="fontname" value="standard" id="standard" checked>
-                <label for="standard">Standard</label>
-                <input type="radio" name="fontname" value="thinkertoy" id="thinkertoy">
-                <label for="thinkertoy">Thinkertoy</label>
-        </form>
-        {{if .}}
-        <pre class="result">{{.Data}}</pre>
-        {{end}}
 </body>
 
 </html>
