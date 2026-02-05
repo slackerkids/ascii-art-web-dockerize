@@ -3,6 +3,7 @@ body {
   background-color: #000;
   background-image: radial-gradient(#ffffffb0 1px, #000 1px);
   background-size: 5rem 5rem;
+  background-attachment: fixed;
 }
 
 .container {
@@ -31,16 +32,27 @@ body {
 
 /* Form */
 .form-container {
+  min-width: 100%;
   margin-top: 1.25rem;
 }
 
-form {
+.form-ascii {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
-.label-textarea {
+.form-textarea {
+  color: white;
+  font-size: 1rem;
+  font-family: monospace;
+  border: 1px solid white;
+  background-color: #000;
+  height: 3.75rem;
+  padding: 1.25rem;
+}
+
+.textarea-label {
   color: white;
   font-size: 1rem;
   font-family: monospace;
@@ -54,16 +66,73 @@ form {
   font-family: monospace;
   text-transform: uppercase;
   background-color: transparent;
-  padding: 10px;
+  padding: 0.625rem;
 }
 
-.font-style-container {
-  color: white;
+.btn-radio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-radio-input {
+  width: 3.75rem;
+  height: 3.75rem;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+
+  appearance: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.btn-radio-input::before {
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  border: 1px solid white;
+
+  content: "";
+  transform: scale(0);
+  transition: transform 0.15s ease-in-out;
+}
+
+.btn-radio-input:checked::before {
+  transform: scale(1);
+}
+
+.btn-radio-container {
   display: flex;
   justify-content: space-between;
 }
 
+.btn-radio-label {
+  color: white;
+  font-size: 1rem;
+  font-family: monospace;
+  text-transform: uppercase;
+}
+
 /* Result */
+.result-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 100%;
+  margin-top: 3.125rem;
+  color: white;
+  font-family: monospace;
+}
+
+.result {
+  padding: 1.25rem;
+  background-color: #000;
+  height: 10rem;
+  border: 1px solid white;
+}
 
 /* Responsive */
 @media (min-width: 992px) {

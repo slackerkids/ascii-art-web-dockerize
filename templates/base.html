@@ -21,27 +21,39 @@
 
                 <!-- Form -->
                 <div class="form-container">
-                        <form action="/ascii-art" method="post">
-                                <label for="text" class="label-textarea">Your Input</label>
-                                <textarea name="text" id="text"></textarea>
+                        <form class="form-ascii" action="/ascii-art" method="post">
+                                <label for="text" class="textarea-label">Your Input</label>
+                                <textarea class="form-textarea" autofocus name="text" id="text"></textarea>
                                 <button class="btn" type="submit" value="Process">Process</button>
-                                <div class="font-style-container">
-                                        <input type="radio" name="fontname" value="shadow" id="shadow">
-                                        <label for="shadow">Shadow</label>
-                                        <input type="radio" name="fontname" value="standard" id="standard" checked>
-                                        <label for="standard">Standard</label>
-                                        <input type="radio" name="fontname" value="thinkertoy" id="thinkertoy">
-                                        <label for="thinkertoy">Thinkertoy</label>
+                                <div class="btn-radio-container">
+                                        <div class="btn-radio">
+                                                <input class="btn-radio-input" type="radio" name="fontname"
+                                                        value="shadow" id="shadow">
+                                                <label class="btn-radio-label" for="shadow">Shadow</label>
+                                        </div>
+                                        <div class="btn-radio">
+                                                <input class="btn-radio-input" type="radio" name="fontname"
+                                                        value="standard" id="standard" checked>
+                                                <label class="btn-radio-label" for="standard">Standard</label>
+                                        </div>
+                                        <div class="btn-radio">
+                                                <input class="btn-radio-input" type="radio" name="fontname"
+                                                        value="thinkertoy" id="thinkertoy">
+                                                <label class="btn-radio-label" for="thinkertoy">Thinkertoy</label>
+                                        </div>
                                 </div>
                         </form>
                 </div>
 
                 <!-- Result -->
-                <div>
-                        {{if .}}
-                        <pre>{{.Data}}</pre>
-                        {{end}}
+                {{if .}}
+                <div class="result-container">
+                        <label for="result" class="textarea-label">Result</label>
+                        <div class="result" name="result" id="result">
+                                <pre>{{.Data}}</pre>
+                        </div>
                 </div>
+                {{end}}
         </div>
 </body>
 
