@@ -59,7 +59,7 @@ func AsciiHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = tmpl.ExecuteTemplate(w, "base.html", Page{Data: asciiText})
+	err = basePageTemplate.ExecuteTemplate(w, "base.html", Page{Data: asciiText})
 	if err != nil {
 		http.Error(w, "Failed to render page", http.StatusInternalServerError)
 		log.Printf("template error: %v", err)

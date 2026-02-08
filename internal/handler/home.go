@@ -6,7 +6,7 @@ import (
 )
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
-	err := tmpl.Execute(w, nil)
+	err := basePageTemplate.Execute(w, nil)
 	if err != nil {
 		http.Error(w, "Failed to render page", http.StatusInternalServerError)
 		log.Printf("template error: %v", err)
