@@ -10,24 +10,21 @@ import (
 
 const (
 	baseTemplate  = "base.html"
+	indexTemplate = "index.html"
 	errorTemplate = "error.html"
 )
 
 var (
-	basePageTemplate  = template.Must(template.ParseFS(templates.TemplatesFS, baseTemplate))
-	errorPageTemplate = template.Must(template.ParseFS(templates.TemplatesFS, errorTemplate))
+	indexPageTemplate = template.Must(template.ParseFS(templates.TemplatesFS, baseTemplate, indexTemplate))
+	errorPageTemplate = template.Must(template.ParseFS(templates.TemplatesFS, baseTemplate, errorTemplate))
 )
-
-type Page struct {
-	Data any
-}
 
 func New() *http.ServeMux {
 	mux := http.NewServeMux()
 
 	staticFS := http.FileServer(http.FS(static.StaticFS))
 	mux.Handle("/static/", http.StripPrefix("/static/", staticFS))
-	mux.HandleFunc("GET /{$}", HomeHandler)
+	mux.HandleFunc("/", HomeHandler)
 	mux.HandleFunc("POST /ascii-art", AsciiHandler)
 
 	return mux

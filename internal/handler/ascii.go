@@ -8,9 +8,18 @@ import (
 	"01.tomorrow-school.ai/git/bsagidan/ascii-art-web-stylize.git/internal/service"
 )
 
+type Page struct {
+	Data any
+}
+
 func AsciiHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		ErrorHandler(w, r, http.StatusMethodNotAllowed)
+		return
+	}
+
 	if err := r.ParseForm(); err != nil {
-		http.Error(w, "Invalid form data", http.StatusBadRequest)
+		ErrorHandler(w, r, http.StatusBadRequest, "Malformed request")
 		return
 	}
 
@@ -22,14 +31,14 @@ func AsciiHandler(w http.ResponseWriter, r *http.Request) {
 
 	for key := range r.Form {
 		if !allowedFields[key] {
-			http.Error(w, "Unexpected field: "+key, http.StatusBadRequest)
+			ErrorHandler(w, r, http.StatusBadRequest, "Unexpected field: "+key)
 			return
 		}
 	}
 
 	text := r.Form.Get("text")
 	if text == "" {
-		http.Error(w, "Text is required", http.StatusBadRequest)
+		ErrorHandler(w, r, http.StatusBadRequest, "Text is required")
 		return
 	}
 
@@ -37,7 +46,7 @@ func AsciiHandler(w http.ResponseWriter, r *http.Request) {
 	text = strings.ReplaceAll(text, "\r", "\n")
 
 	if err := service.IsASCII(text); err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		ErrorHandler(w, r, http.StatusBadRequest, err.Error())
 		return
 	}
 
@@ -49,19 +58,19 @@ func AsciiHandler(w http.ResponseWriter, r *http.Request) {
 
 	font, err := service.GetFont(fontName)
 	if err != nil {
-		http.Error(w, "Internal font", http.StatusInternalServerError)
+		ErrorHandler(w, r, http.StatusInternalServerError)
 		return
 	}
 
 	asciiText, err := font.AsciiString(text)
 	if err != nil {
-		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		ErrorHandler(w, r, http.StatusInternalServerError)
 		return
 	}
 
-	err = basePageTemplate.ExecuteTemplate(w, "base.html", Page{Data: asciiText})
+	err = indexPageTemplate.ExecuteTemplate(w, "base.html", Page{Data: asciiText})
 	if err != nil {
-		http.Error(w, "Failed to render page", http.StatusInternalServerError)
+		ErrorHandler(w, r, http.StatusInternalServerError)
 		log.Printf("template error: %v", err)
 		return
 	}
