@@ -68,7 +68,7 @@ body {
   color: white;
   border: 1px solid white;
   background-color: #000;
-  height: 3.75rem;
+  height: 6.25rem;
   padding: 1.25rem;
 }
 
@@ -156,6 +156,30 @@ body {
   border: 1px solid white;
 }
 
+/* Error Page */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 5.625rem;
+}
+
+.status-code {
+  width: 100%;
+}
+
+.error-detail {
+  font: inherit;
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: 1.875rem;
+}
+
+.btn--error {
+  width: 14.625rem;
+}
+
 /* Responsive */
 @media (min-width: 992px) {
   .container {
@@ -189,7 +213,7 @@ body {
   }
 
   .form-textarea {
-    height: 12.5rem;
+    height: 14.6875rem;
     width: 41.25rem;
   }
 
@@ -208,4 +232,21 @@ body {
   }
 
   /* Result */
+
+  /* Error Page */
+  .error-container {
+    margin-top: 3.75rem;
+  }
+
+  .status-code {
+    width: 35rem;
+  }
+
+  .error-detail {
+    margin-bottom: 1.875rem;
+  }
+
+  .btn--error {
+    width: 10rem;
+  }
 }

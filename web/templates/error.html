@@ -1,3 +1,18 @@
 {{define "content"}}
-<div>{{.ErrorMessage}} {{.ErrorCode}}</div>
+<div> {{.ErrorCode}}</div>
+<div class="ascii-container">
+        <div class="error-container">
+                {{if eq .ErrorCode 400}}
+                <img class="status-code" src="/static/400.svg" alt="status-code">
+                {{else if eq .ErrorCode 404}}
+                <img class="status-code" src="/static/404.svg" alt="status-code">
+                {{else if eq .ErrorCode 405}}
+                <img class="status-code" src="/static/405.svg" alt="status-code">
+                {{else if eq .ErrorCode 500}}
+                <img class="status-code" src="/static/500.svg" alt="status-code">
+                {{end}}
+                <div class="error-detail">{{.ErrorMessage}}</div>
+                <a href="/"><button class="btn btn--error">Home</button></a>
+        </div>
+</div>
 {{end}}
