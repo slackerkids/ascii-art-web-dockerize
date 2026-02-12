@@ -10,6 +10,7 @@ body {
   font-weight: normal;
   font-style: normal;
   font-size: 1rem;
+  text-transform: uppercase;
 }
 
 .container {
@@ -60,7 +61,6 @@ body {
 
 .div-font-style {
   color: white;
-  text-transform: uppercase;
 }
 
 .form-textarea {
@@ -74,14 +74,13 @@ body {
 
 .textarea-label {
   color: white;
-  text-transform: uppercase;
 }
 
 .btn {
   font: inherit;
+  text-transform: uppercase;
   color: white;
   border: 1px solid white;
-  text-transform: uppercase;
   background-color: transparent;
   padding: 0.625rem;
   transition: border-radius 0.6s ease-in-out;
@@ -134,7 +133,6 @@ body {
 
 .btn-radio-label {
   color: white;
-  text-transform: uppercase;
 }
 
 /* Result */
@@ -171,7 +169,6 @@ body {
 
 .error-detail {
   font: inherit;
-  text-transform: uppercase;
   color: white;
   margin-bottom: 1.875rem;
 }
