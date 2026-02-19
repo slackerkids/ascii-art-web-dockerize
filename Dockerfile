@@ -1,9 +1,11 @@
-FROM golang:alpine3.23
+FROM golang:1.25.5
 
 WORKDIR /app
 
 COPY . .
 
-RUN go mod tidy
+RUN CGO_ENABLED=0 GOOS=linux go build -o ascii-art-web ./cmd/server
 
-CMD [ "go run", "./cmd/server/main.go"]
+EXPOSE 8080
+
+CMD ["./ascii-art-web"]
