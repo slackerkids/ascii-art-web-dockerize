@@ -8,9 +8,11 @@ Make sure your Go version is **1.25.5** or above
 
 ## Program start:
 
-1. Clone project: `git clone https://01.tomorrow-school.ai/git/bsagidan/ascii-art-web-stylize.git`
-2. Open directory: `cd ascii-art-web-stylize`
-3. Start with command: `go run cmd/server/main.go` or `make run`
+1. Clone project: `git clone https://01.tomorrow-school.ai/git/bsagidan/ascii-art-web-dockerize.git`
+2. Open directory: `cd ascii-art-web-dockerize`
+3. Start with Docker: `make start` (Build the container and run)
+4. Cleanup: `make clean` (Stop's the container and remove)
+5. Start without Docker: `go run cmd/server/main.go` or `make app-run`
 
 If something doesn't work contact **Telegram**: **_@slackerkid_**
 
@@ -22,7 +24,9 @@ If something doesn't work contact **Telegram**: **_@slackerkid_**
    - **service** - ascii service
 3. **assets** - provided ascii files
 4. **web** - web files (static, html, css...)
+5. **Makefile** - commands for running the app
+6. **Dockerfile**
 
 ---
 
-Made by Bakhtiyar.S, Adam.B, Almat.A
+Made by Bakhtiyar.S
